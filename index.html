@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart - หมูอ้วนเด้งๆๆๆ</title>
+    <style>
+        /* ตั้งค่าพื้นหลังสีดำ */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+        }
+
+        /* --- ส่วนของพื้นหลัง คำว่า หมูอ้วน --- */
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            opacity: 0.5; /* ปรับความโปร่งใสพื้นหลังเล็กน้อยเพื่อให้หัวใจตรงกลางดูเด่นขึ้น */
+        }
+
+        /* แถววิ่งซ้ายไปขวา */
+        .bg-row-left {
+            display: flex;
+            white-space: nowrap;
+            font-size: 24px;
+            color: #ff4da6;
+            text-shadow: 0 0 8px #ff4da6;
+            animation: moveLeftToRight 15s linear infinite;
+        }
+
+        /* แถววิ่งขวาไปซ้าย */
+        .bg-row-right {
+            display: flex;
+            white-space: nowrap;
+            font-size: 24px;
+            color: #ff4da6;
+            text-shadow: 0 0 8px #ff4da6;
+            animation: moveRightToLeft 18s linear infinite;
+        }
+
+        @keyframes moveLeftToRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        @keyframes moveRightToLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- ส่วนของหัวใจตรงกลาง --- */
+        .heart-container {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            z-index: 10; /* ให้กล่องหัวใจทับอยู่ด้านบนข้อความพื้นหลัง */
+            /* ใช้ SVG เวกเตอร์รูปหัวใจมาทำเป็น Mask เพื่อตัดขอบเขตตัวอักษร */
+            -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+        }
+
+        /* ข้อความ I LOVE YOU ด้านในหัวใจ */
+        .text-wrapper {
+            display: block;
+            width: 100%;
+            height: 100%;
+            word-wrap: break-word;
+            word-break: break-all;
+            color: #ff3399;
+            font-size: 11px;
+            line-height: 10px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 5px #ff3399, 0 0 10px #ff3399;
+            animation: moveHeartText 8s linear infinite;
+        }
+
+        @keyframes moveHeartText {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay" id="bgOverlay"></div>
+
+    <div class="heart-container">
+        <div class="text-wrapper" id="heartText"></div>
+    </div>
+
+    <script>
+        // 1. สร้างข้อความ I LOVE YOU ซ้ำๆ ให้เต็มพื้นที่รูปหัวใจ
+        const heartText = document.getElementById('heartText');
+        const heartPhrase = "I LOVE YOU";
+        let repeatedHeartText = "";
+        for (let i = 0; i < 250; i++) {
+            repeatedHeartText += heartPhrase;
+        }
+        heartText.innerText = repeatedHeartText;
+
+        // 2. สร้างแถวข้อความ "หมูอ้วน" วิ่งที่พื้นหลัง
+        const bgOverlay = document.getElementById('bgOverlay');
+        const bgPhrase = "我爱你 宝贝 &nbsp;&nbsp;&nbsp;&nbsp; ";
+        let repeatedBgText = "";
+        for (let i = 0; i < 40; i++) {
+            repeatedBgText += bgPhrase;
+        }
+
+        // วนลูปสร้างแถวตัวอักษรวิ่งสลับซ้ายขวาให้เต็มหน้าจอจอ
+        for (let j = 0; j < 10; j++) {
+            const row = document.createElement('div');
+            if (j % 2 === 0) {
+                row.className = 'bg-row-left';
+            } else {
+                row.className = 'bg-row-right';
+            }
+            row.innerHTML = repeatedBgText + repeatedBgText; // ทำซ้ำข้อความเพื่อให้เลื่อนต่อเนื่องไม่ขาดตอน
+            bgOverlay.appendChild(row);
+        }
+    </script>
+
+</body>
+</html>
